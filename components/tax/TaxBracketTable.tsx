@@ -29,10 +29,10 @@ export function TaxBracketTable() {
             <CardHeader>
                 <div className="flex items-center justify-between">
                     <CardTitle className="text-lg text-white">
-                        Biểu thuế lũy tiến 7 bậc (Dự kiến 2026)
+                        Biểu thuế lũy tiến 5 bậc (Dự kiến 2026)
                     </CardTitle>
                     <span className="text-xs bg-green-600 px-2 py-1 rounded-full">
-                        Đơn vị: Triệu VND
+                        Đơn vị: VND
                     </span>
                 </div>
             </CardHeader>

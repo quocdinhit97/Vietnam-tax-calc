@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { TaxInput, ComparisonResult } from '@/types';
 import { buildComparisonDataset } from '@/lib/tax';
@@ -12,7 +12,8 @@ import { TaxBracketTable } from '@/components/tax/TaxBracketTable';
 import { FAQSection } from '@/components/tax/FAQSection';
 import { CircleDollarSign } from 'lucide-react';
 
-export default function TaxCalculatorPage() {
+// Main Content Component
+function TaxCalculatorContent() {
     const searchParams = useSearchParams();
 
     // Read and parse query parameters - NO HARDCODED DEFAULTS if params exist
@@ -138,5 +139,17 @@ export default function TaxCalculatorPage() {
                 </div>
             </footer>
         </div>
+    );
+}
+
+export default function TaxCalculatorPage() {
+    return (
+        <Suspense fallback={
+            <div className="flex items-center justify-center min-h-screen">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-700"></div>
+            </div>
+        }>
+            <TaxCalculatorContent />
+        </Suspense>
     );
 }
